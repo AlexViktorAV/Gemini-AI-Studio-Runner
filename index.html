@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini AI Studio — Interactive Windows Terminal Runner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slatebg: '#0b0f19',
+            cardbg: '#111827',
+            accent: '#38bdf8',
+            emeraldglow: '#10b981'
+          },
+          fontFamily: {
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #e5e7eb;
+    }
+    .grid-bg {
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#0b0f19]/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <div class="flex items-center gap-3">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500/10 border border-sky-500/30 font-mono text-sm font-bold text-sky-400">
+          &gt;_
+        </span>
+        <span class="font-semibold tracking-tight text-white">Gemini AI Studio Runner</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-400">
+        <a href="#features" class="hover:text-white transition">Features</a>
+        <a href="#workflow" class="hover:text-white transition">Workflow</a>
+        <a href="#structure" class="hover:text-white transition">Output Tree</a>
+      </nav>
+      <a href="#quickstart" class="rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-sky-400 transition">
+        Get Started
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="grid-bg relative overflow-hidden border-b border-slate-800/80 py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
+            <span>Zero Dependencies</span>
+            <span>•</span>
+            <span>Single .BAT + PowerShell</span>
+          </div>
+          <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
+            Multi-File Gemini Coding &amp; Chat in One Windows Script.
+          </h1>
+          <p class="text-lg text-slate-400 leading-relaxed">
+            Drag and drop entire codebases into your terminal, stream Gemini responses live over SSE, auto-extract complete generated files to disk, and stay protected against free-tier quota limits—with zero setup.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#quickstart" class="rounded-lg bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 hover:bg-sky-400 transition">
+              Quick Start Guide
+            </a>
+            <a href="#features" class="rounded-lg border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-200 hover:border-slate-500 transition">
+              Explore Features
+            </a>
+          </div>
+        </div>
+
+        <!-- Simulated Terminal Preview -->
+        <div class="lg:col-span-6">
+          <div class="rounded-xl border border-slate-800 bg-[#0d1322] shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-4 py-2.5">
+              <div class="flex items-center gap-2">
+                <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
+                <span class="h-3 w-3 rounded-full bg-amber-500/80"></span>
+                <span class="h-3 w-3 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <span class="font-mono text-xs text-slate-400">Gemini AI Studio - Interactive Runner</span>
+              <span class="text-xs text-slate-600">STA</span>
+            </div>
+            <div class="p-5 font-mono text-xs sm:text-sm leading-relaxed space-y-2 text-slate-300 overflow-x-auto">
+              <div class="text-cyan-400">+-------------- FREE TIER &amp; AI STUDIO QUOTA MONITOR --------------+</div>
+              <div>| Active API Key Tracked   : <span class="text-slate-400">AQ.Ab8...BotQ (ID: 8f3a91c04b12)</span> |</div>
+              <div>| Daily Requests Used Today: <span class="text-emerald-400"> 3 / 20 RPD</span> (Resets daily UTC)       |</div>
+              <div>| Rolling 60s Rate Usage   : <span class="text-cyan-300"> 1 / 5 RPM | 14,200 / 250000 TPM</span> |</div>
+              <div class="text-cyan-400">+-----------------------------------------------------------------+</div>
+              <div class="pt-2 text-yellow-400">-&gt; Active Model: <span class="text-emerald-400">gemini-4-hydrogen</span> | Thinking: <span class="text-emerald-400">low</span></div>
+              <div class="text-cyan-300">-&gt; Packed 4 file(s) (~14,200 estimated tokens).</div>
+              <div class="text-emerald-400">&gt;&gt;&gt; Generation started. Press ESC at any time to cancel. &lt;&lt;&lt;</div>
+              <div class="text-slate-400 pt-1">Refactoring PlayerController.cs and GameManager.cs...</div>
+              <div class="text-cyan-400 pt-1">[EXTRACTED FULL FILE] -&gt; Output\PlayerController.cs</div>
+              <div class="text-cyan-400">[EXTRACTED FULL FILE] -&gt; Output\GameManager.cs</div>
+              <div class="text-emerald-400 pt-1">SUCCESS! Session saved. Continue chat (Turn #2)? [Y/N]:</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section id="features" class="py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-bold text-white">Built for Speed, Safety &amp; Real Codebases</h2>
+        <p class="mt-3 text-slate-400">Everything is self-contained inside a single Windows batch script with embedded PowerShell.</p>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-6 hover:border-sky-500/40 transition">
+          <div class="mb-3 inline-block rounded-lg bg-sky-500/10 px-3 py-1 font-mono text-xs text-sky-400">01 / DRAG &amp; DROP</div>
+          <h3 class="text-lg font-semibold text-white">Multi-File &amp; Folder Packing</h3>
+          <p class="mt-2 text-sm text-slate-400">
+            Runs in STA mode so you can drag files or entire directories onto the console, filter 17+ code extensions, and pack them into clean <code class="text-sky-300">&lt;file&gt;</code> tags.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-6 hover:border-sky-500/40 transition">
+          <div class="mb-3 inline-block rounded-lg bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-400">02 / AUTO EXTRACT</div>
+          <h3 class="text-lg font-semibold text-white">Complete File Extraction</h3>
+          <p class="mt-2 text-sm text-slate-400">
+            Distinguishes full source files from partial inline snippets—writing complete files directly to <code class="text-emerald-300">Output\</code> while keeping snippets readable in <code class="text-emerald-300">response.txt</code>.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-6 hover:border-sky-500/40 transition">
+          <div class="mb-3 inline-block rounded-lg bg-purple-500/10 px-3 py-1 font-mono text-xs text-purple-400">03 / LIVE STREAMING</div>
+          <h3 class="text-lg font-semibold text-white">SSE Stream &amp; Instant ESC</h3>
+          <p class="mt-2 text-sm text-slate-400">
+            Watch reasoning tokens and output stream live. Hit <kbd class="rounded bg-slate-800 px-1.5 py-0.5 text-xs text-white">ESC</kbd> anytime to abort locally and request server-side cancellation without spending quota.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-6 hover:border-sky-500/40 transition">
+          <div class="mb-3 inline-block rounded-lg bg-amber-500/10 px-3 py-1 font-mono text-xs text-amber-400">04 / QUOTA GUARD</div>
+          <h3 class="text-lg font-semibold text-white">Free-Tier RPD / RPM / TPM</h3>
+          <p class="mt-2 text-sm text-slate-400">
+            Tracks per-key daily requests and rolling 60-second limits locally. Auto-waits when rate slots fill up and lets you swap API keys or models mid-session.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-6 hover:border-sky-500/40 transition">
+          <div class="mb-3 inline-block rounded-lg bg-cyan-500/10 px-3 py-1 font-mono text-xs text-cyan-400">05 / SESSIONS</div>
+          <h3 class="text-lg font-semibold text-white">Resumable Multi-Turn History</h3>
+          <p class="mt-2 text-sm text-slate-400">
+            Every run saves snapshots of your prompt, attached files, metadata, and model response so you can inspect or resume any past chat turn.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-6 hover:border-sky-500/40 transition">
+          <div class="mb-3 inline-block rounded-lg bg-rose-500/10 px-3 py-1 font-mono text-xs text-rose-400">06 / SECURITY</div>
+          <h3 class="text-lg font-semibold text-white">Path &amp; Key Protection</h3>
+          <p class="mt-2 text-sm text-slate-400">
+            Refuses execution inside <code class="text-rose-300">System32</code>, prevents attaching the active runner script containing your API key, and blocks path traversal writes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Start & Output Tree -->
+  <section id="quickstart" class="border-t border-slate-800/80 bg-slate-900/30 py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid gap-12 lg:grid-cols-2">
+        <!-- Steps -->
+        <div id="workflow" class="space-y-6">
+          <h2 class="text-2xl font-bold text-white">4-Step Workflow</h2>
+          <ol class="space-y-4 text-sm text-slate-300">
+            <li class="flex gap-4 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-500/20 font-mono font-bold text-sky-400">1</span>
+              <div>
+                <div class="font-semibold text-white">Launch &amp; Save API Key</div>
+                <p class="mt-1 text-slate-400">Double-click <code class="text-sky-300">Gemini_AI_Studio.bat</code> and paste your Gemini API key once to persist it inside the script.</p>
+              </div>
+            </li>
+            <li class="flex gap-4 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-500/20 font-mono font-bold text-sky-400">2</span>
+              <div>
+                <div class="font-semibold text-white">Select Model &amp; Thinking Level</div>
+                <p class="mt-1 text-slate-400">Choose from Frontier, Flash, or Gemma models and set reasoning depth (<code class="text-sky-300">low</code>, <code class="text-sky-300">medium</code>, <code class="text-sky-300">high</code>).</p>
+              </div>
+            </li>
+            <li class="flex gap-4 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-500/20 font-mono font-bold text-sky-400">3</span>
+              <div>
+                <div class="font-semibold text-white">Attach Code &amp; Submit Multiline Prompt</div>
+                <p class="mt-1 text-slate-400">Drag &amp; drop files/folders, paste your instructions (type <code class="text-sky-300">END</code> on a new line to submit), or auto-load from <code class="text-sky-300">prompt.txt</code>.</p>
+              </div>
+            </li>
+            <li class="flex gap-4 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-500/20 font-mono font-bold text-sky-400">4</span>
+              <div>
+                <div class="font-semibold text-white">Collect Extracted Files &amp; Continue</div>
+                <p class="mt-1 text-slate-400">Grab ready-to-use files from <code class="text-sky-300">Output\</code> and continue multi-turn refinements in the same session.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Output Tree -->
+        <div id="structure" class="space-y-6">
+          <h2 class="text-2xl font-bold text-white">Organized Session Output</h2>
+          <p class="text-sm text-slate-400">
+            Every conversation turn creates a clean, reproducible audit trail of inputs, outputs, and token quota usage:
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-[#0d1322] p-5 font-mono text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <div class="text-sky-400">Gemini_AI_Studio_Output/</div>
+            <div>├── <span class="text-amber-300">quota_tracker.json</span> <span class="text-slate-500"># Per-key RPD, RPM &amp; TPM tracker</span></div>
+            <div>└── <span class="text-emerald-400">&lt;SessionId&gt;/</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="text-slate-200">meta.json</span> <span class="text-slate-500"># Model, timestamp &amp; turn count</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="text-sky-300">Input/</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span class="text-slate-200">prompt.txt</span> <span class="text-slate-500"># User prompt + manifest</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── <span class="text-slate-400">&lt;attached_files...&gt;</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="text-sky-300">Output/</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="text-slate-200">response.txt</span> <span class="text-slate-500"># Full answer + snippets</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="text-emerald-300">&lt;extracted_files...&gt;</span> <span class="text-slate-500"># Full generated code</span></div>
+          </div>
+          <div class="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
+            <strong>Security Tip:</strong> Your API key is stored directly inside <code class="text-white">Gemini_AI_Studio.bat</code> after initial setup. Remove your key before sharing or committing the <code class="text-white">.bat</code> file publicly.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+    <div class="mx-auto max-w-6xl px-6">
+      Gemini AI Studio Interactive Runner — Single-File Windows Batch &amp; PowerShell CLI
+    </div>
+  </footer>
+
+</body>
+</html>
