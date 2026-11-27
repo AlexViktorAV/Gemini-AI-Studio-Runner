@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Gemini AI Studio Interactive Runner</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-alt: #182032;
+      --border: #263147;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --mono: "Cascadia Code", "Fira Code", Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at top right, #162038 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.7;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 2rem 1.75rem;
+      background: linear-gradient(145deg, rgba(18,24,38,0.95), rgba(24,32,50,0.9));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 1.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      padding-left: 1.35rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    li { margin-bottom: 0.45rem; }
+    strong { color: var(--text); }
+
+    code {
+      font-family: var(--mono);
+      background: rgba(148, 163, 184, 0.14);
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.88em;
+      color: #e2e8f0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Privacy Policy &amp; Local Data Handling</div>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Applies to <strong>Gemini AI Studio Interactive Runner</strong> (<code>Gemini_AI_Studio.bat</code>) &bull; Last Updated: November 27, 2026</p>
+    </header>
+
+    <section>
+      <h2>1. Overview &amp; Local-First Architecture</h2>
+      <p>
+        <strong>Gemini AI Studio Interactive Runner</strong> is a standalone, single-file Windows script that executes locally on your machine. The project creator does not operate any backend servers, analytics services, or telemetry endpoints, and does not collect, receive, or store any personal data, prompts, source code, or API keys from you.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Data Stored Locally on Your Device</h2>
+      <p>During normal operation, the script writes files exclusively inside your local working directory and Windows temporary folder:</p>
+      <ul>
+        <li><strong>Gemini API Key:</strong> Your API key is stored directly inside your local copy of <code>Gemini_AI_Studio.bat</code> (and briefly in <code>%TEMP%\GeminiPendingKey.txt</code> only if UAC elevation is required to save the key). It is never written to system-wide environment variables.</li>
+        <li><strong>Session Logs &amp; Attached Files:</strong> Prompts, model responses, extracted files, and session metadata (<code>meta.json</code>) are saved locally inside <code>&lt;ScriptName&gt;_Output\&lt;SessionId&gt;\</code>.</li>
+        <li><strong>Quota Tracking Data:</strong> Daily request counts, timestamps, and truncated/hashed key identifiers are recorded locally in <code>&lt;ScriptName&gt;_Output\quota_tracker.json</code> to help prevent rate-limit errors.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Third-Party Data Transmission (Google Gemini API)</h2>
+      <p>
+        When you submit a prompt, the script connects directly from your computer over HTTPS (TLS 1.2) to Google's Generative Language API (<code>generativelanguage.googleapis.com</code>). The following data is transmitted directly to Google to fulfill your request:
+      </p>
+      <ul>
+        <li>Your Gemini API key (sent via the <code>x-goog-api-key</code> HTTP header).</li>
+        <li>Your prompt text, attached source files/folders, selected model, and generation configuration.</li>
+        <li>Previous conversation turn identifiers or prior turn context when continuing an existing chat session.</li>
+      </ul>
+      <p>
+        Data sent to Google's API is governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API Additional Terms of Service</a>. Depending on whether you use a Free Tier or Paid Billing API key, Google's data retention and model-training terms differ—review your Google AI Studio project settings before submitting proprietary or sensitive code.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Security Precautions &amp; Key Management</h2>
+      <ul>
+        <li><strong>Do Not Commit Your Configured Script:</strong> Because your API key is saved directly inside <code>Gemini_AI_Studio.bat</code>, never upload or commit your configured copy to a public repository.</li>
+        <li><strong>Built-In Safeguards:</strong> The script automatically blocks execution inside <code>C:\Windows\System32</code>, skips attaching itself if dragged into a file prompt, and blocks path-traversal writes outside the session <code>Output\</code> directory.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Deleting Your Data</h2>
+      <p>
+        Because all data remains on your computer, you have complete control over it at any time. To remove all locally stored history and quota records, delete the <code>&lt;ScriptName&gt;_Output\</code> folder. To remove your saved API key, open <code>Gemini_AI_Studio.bat</code> in a text editor and replace the <code>$ApiKey</code> value with <code>"PASTE_YOUR_FREE_API_KEY_HERE"</code>, or delete the script file.
+      </p>
+    </section>
+
+    <footer>
+      <a href="index.html">&larr; Back to Project Overview</a>
+    </footer>
+  </div>
+</body>
+</html>
